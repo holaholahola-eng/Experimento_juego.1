@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Rojo Recompensa</title>
+
+<style>
+body{font-family:Arial;text-align:center;padding:30px;}
+button{padding:15px 30px;font-size:20px;cursor:pointer;}
+#resultado{width:250px;height:120px;margin:20px auto;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:bold;color:white;background:gray;border-radius:10px;}
+</style>
+
+</head>
+<body>
+
+<h1>Rojo Recompensa</h1>
+
+<button onclick="jugar()">PULSAR</button>
+<div id="resultado">Esperando...</div>
+
+<script>
+
+let contador=0;
+let ultimo=null;
+
+const URL="https://script.google.com/macros/s/AKfycby_Zy9K0dXKVEq5nDk_OzZWsVP7gOhxkEPZlfaZp5uIwLQ9jvZ8dWf9W91syEIlRLOQVA/exec";
+const PARTICIPANTE=prompt("Código participante");
+const CONDICION="rojo_recompensa";
+const JUEGO="siempre_rojo";
+
+function jugar(){
+
+let ahora=new Date();
+let tiempo="-";
+
+if(ultimo){
+tiempo=((ahora-ultimo)/1000).toFixed(2);
+}
+
+ultimo=ahora;
+contador++;
+
+// siempre rojo
+document.getElementById("resultado").style.background="red";
+document.getElementById("resultado").innerHTML="PIERDE";
+
+fetch(URL,{
+method:"POST",
+body:JSON.stringify({
+participante:PARTICIPANTE,
+condicion:CONDICION,
+juego:JUEGO,
+pulsacion:contador,
+tiempo:tiempo,
+resultado:"derrota"
+})
+});
+}
+
+</script>
+
+</body>
+</html>
